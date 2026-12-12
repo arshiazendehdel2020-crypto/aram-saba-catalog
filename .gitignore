@@ -1,0 +1,5 @@
+.agents/
+.antigravityignore
+.env*
+node_modules/
+captures/

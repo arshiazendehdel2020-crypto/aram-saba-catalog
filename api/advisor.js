@@ -89,6 +89,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
+  res.setHeader('Cache-Control', 'no-store');
 
   const clientIp = getClientIp(req);
   if (isRateLimited(clientIp)) {
@@ -169,7 +170,7 @@ module.exports = async function handler(req, res) {
     body: requestBody
   }));
 
-  const vertexModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+  const vertexModels = studioModels.filter(m => m.startsWith('gemini-3.'));
   const vertexEndpoints = apiKey.startsWith('AQ.')
     ? [
         ...vertexModels.map(m => ({
