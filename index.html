@@ -8,7 +8,7 @@
   <title>آرام صبا صنعت ایرانیان | مبلمان اداری لوکس</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181614'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23D8B36A' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23D8B36A'%3EAS%3C/text%3E%3C/svg%3E">
-  <link rel="preload" as="font" href="fonts/Vazirmatn-Variable.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Open Graph / Share Previews (Zero External CDN) -->
   <meta property="og:type" content="website">
@@ -62,6 +62,11 @@
       document.documentElement.setAttribute('data-theme', chosen);
       var meta = document.getElementById('metaThemeColor');
       if (meta) meta.setAttribute('content', metaColors[chosen]);
+      try {
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('anim-pending');
+        }
+      } catch (_) {}
     })();
   </script>
 
@@ -71,7 +76,7 @@
       src: url('./fonts/Vazirmatn-Variable.woff2') format('woff2');
       font-weight: 100 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
 
     @font-face {
@@ -79,7 +84,7 @@
       src: url('./fonts/PlayfairDisplay-Variable.woff2') format('woff2');
       font-weight: 400 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
 
     @font-face {
@@ -87,7 +92,7 @@
       src: url('./fonts/PlayfairDisplay-Italic-Variable.woff2') format('woff2');
       font-weight: 400 900;
       font-style: italic;
-      font-display: swap;
+      font-display: block;
     }
 
     /* =========================================
@@ -650,23 +655,32 @@
     @keyframes showroomEnter {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    .hero-top {
-      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 0ms both;
+    html.anim-pending .hero-top,
+    html.anim-pending .craft-strip,
+    html.anim-pending .search-bar,
+    html.anim-pending #categoryTabs,
+    html.anim-pending .catalog-main {
+      opacity: 0;
+      transform: translateY(14px);
+      will-change: opacity, transform;
     }
-    .craft-strip,
-    .search-bar {
-      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 80ms both;
+    html.anim-enter .hero-top {
+      animation: showroomEnter .58s cubic-bezier(.22, 1, .36, 1) 0ms both;
     }
-    #categoryTabs,
-    .catalog-main {
-      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 150ms both;
+    html.anim-enter .craft-strip,
+    html.anim-enter .search-bar {
+      animation: showroomEnter .58s cubic-bezier(.22, 1, .36, 1) 90ms both;
+    }
+    html.anim-enter #categoryTabs,
+    html.anim-enter .catalog-main {
+      animation: showroomEnter .58s cubic-bezier(.22, 1, .36, 1) 180ms both;
     }
 
     .craft-strip {
@@ -679,18 +693,19 @@
       font-weight: 500;
       line-height: 1.5;
       color: var(--text-muted);
-      opacity: .72;
     }
     @media (min-width: 640px) {
       .craft-strip { gap: .95rem; font-size: .76rem; }
     }
     .craft-item {
       white-space: nowrap;
+      opacity: .72;
     }
     .craft-dot {
       color: var(--accent);
       font-weight: 700;
       user-select: none;
+      opacity: .72;
     }
 
     .search-bar {
@@ -1700,11 +1715,16 @@
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
       }
-      .hero-top,
-      .craft-strip,
-      .search-bar,
-      #categoryTabs,
-      .catalog-main {
+      html.anim-pending .hero-top,
+      html.anim-pending .craft-strip,
+      html.anim-pending .search-bar,
+      html.anim-pending #categoryTabs,
+      html.anim-pending .catalog-main,
+      html.anim-enter .hero-top,
+      html.anim-enter .craft-strip,
+      html.anim-enter .search-bar,
+      html.anim-enter #categoryTabs,
+      html.anim-enter .catalog-main {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -3742,7 +3762,30 @@
 
     function renderProducts() {
       if (isLoading) {
-        renderLoadingSkeletons();
+        function triggerShowroomEntrance() {
+        const root = document.documentElement;
+        if (!root.classList.contains('anim-pending')) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          root.classList.remove('anim-pending');
+          return;
+        }
+        const fontsReady = document.fonts && document.fonts.ready
+          ? document.fonts.ready.catch(() => {})
+          : Promise.resolve();
+        const timeoutFallback = new Promise(resolve => setTimeout(resolve, 250));
+        Promise.race([fontsReady, timeoutFallback]).then(() => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              root.classList.remove('anim-pending');
+              root.classList.add('anim-enter');
+            });
+          });
+        });
+      }
+
+      triggerShowroomEntrance();
+      renderLoadingSkeletons();
         return;
       }
 
@@ -4958,6 +5001,29 @@
         if (window.location.hash === '#admin') openAdminModal();
       });
 
+      function triggerShowroomEntrance() {
+        const root = document.documentElement;
+        if (!root.classList.contains('anim-pending')) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          root.classList.remove('anim-pending');
+          return;
+        }
+        const fontsReady = document.fonts && document.fonts.ready
+          ? document.fonts.ready.catch(() => {})
+          : Promise.resolve();
+        const timeoutFallback = new Promise(resolve => setTimeout(resolve, 250));
+        Promise.race([fontsReady, timeoutFallback]).then(() => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              root.classList.remove('anim-pending');
+              root.classList.add('anim-enter');
+            });
+          });
+        });
+      }
+
+      triggerShowroomEntrance();
       renderLoadingSkeletons();
       refreshCatalog(false).then(() => {
         if (wantsAdmin) {
