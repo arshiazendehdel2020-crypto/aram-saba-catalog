@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta id="metaThemeColor" name="theme-color" content="#F7F4EE">
+  <meta id="metaThemeColor" name="theme-color" content="#EFE9DE">
   <meta name="description" content="کاتالوگ دیجیتال مبلمان اداری آرام صبا صنعت ایرانیان — طراحی و تولید میزهای مدیریتی، کنفرانس و صندلی‌های ارگونومیک با قابلیت سفارشی‌سازی">
   <title>آرام صبا صنعت ایرانیان | مبلمان اداری لوکس</title>
 
@@ -42,7 +42,7 @@
     (function applyInitialTheme() {
       var cfg = window.CATALOG_THEME_CONFIG;
       var metaColors = {
-        light: '#F7F4EE',
+        light: '#EFE9DE',
         midnight: '#0D1117',
         walnut: '#181310'
       };
@@ -96,13 +96,13 @@
     :root,
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #F7F4EE;
-      --bg-elevated: #FFFFFF;
-      --bg-soft: #EFEAE0;
-      --bg-input: #FAF8F3;
+      --bg: #EFE9DE;
+      --bg-elevated: #FCFBF8;
+      --bg-soft: #E5DCCB;
+      --bg-input: #FAF7F1;
       --bg-overlay: rgba(24, 22, 20, 0.56);
-      --header-bg: rgba(247, 244, 238, 0.96);
-      --footer-bg: #EBE4D7;
+      --header-bg: rgba(239, 233, 222, 0.96);
+      --footer-bg: #E5DCCB;
       --text: #181614;
       --text-soft: #47413B;
       --text-muted: #6C6359;
@@ -113,25 +113,28 @@
       --accent-soft: rgba(154, 116, 66, 0.12);
       --accent-border: rgba(154, 116, 66, 0.36);
       --on-accent: #FFFFFF;
-      --border: rgba(24, 22, 20, 0.10);
-      --border-strong: rgba(24, 22, 20, 0.18);
-      --badge-bg: rgba(255, 255, 255, 0.94);
+      --border: rgba(24, 22, 20, 0.11);
+      --border-strong: rgba(24, 22, 20, 0.19);
+      --badge-bg: rgba(252, 251, 248, 0.94);
       --badge-text: #181614;
       --danger: #B91C1C;
       --danger-soft: rgba(185, 28, 28, 0.10);
       --danger-border: rgba(185, 28, 28, 0.28);
       --success: #15803D;
       --success-soft: rgba(21, 128, 61, 0.10);
-      --card-surface: linear-gradient(168deg, #FFFFFF 0%, #FAF6EE 100%);
-      --card-specular: rgba(255, 255, 255, 0.92);
+      --card-surface: linear-gradient(168deg, #FCFBF8 0%, #F7F3EB 100%);
+      --card-specular: rgba(255, 255, 255, 0.96);
       --media-vignette: inset 0 -16px 22px -12px rgba(24, 22, 20, 0.22), inset 0 0 0 1px rgba(24, 22, 20, 0.05);
-      --hero-spotlight: radial-gradient(ellipse 84% 48% at 50% -4%, rgba(198, 154, 88, 0.22) 0%, rgba(226, 203, 166, 0.09) 46%, transparent 74%);
-      --ambient-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(154, 116, 66, 0.10) 0%, transparent 70%);
-      --grid-line: rgba(154, 116, 66, 0.08);
-      --grain-opacity: 0.025;
-      --watermark-color: rgba(154, 116, 66, 0.042);
-      --shadow-card: 0 2px 6px rgba(24, 22, 20, 0.04), 0 10px 26px rgba(24, 22, 20, 0.07);
-      --shadow-hover: 0 6px 14px rgba(24, 22, 20, 0.06), 0 18px 36px rgba(154, 116, 66, 0.14);
+      --hero-spotlight:
+        radial-gradient(ellipse 84% 44% at 50% 6%, rgba(255, 253, 249, 0.90) 0%, rgba(252, 248, 240, 0.45) 38%, transparent 72%),
+        radial-gradient(ellipse 92% 38% at 50% -6%, rgba(154, 116, 66, 0.14) 0%, rgba(154, 116, 66, 0.05) 48%, transparent 78%),
+        radial-gradient(ellipse 110% 90% at 50% 42%, transparent 55%, rgba(229, 220, 203, 0.92) 100%);
+      --ambient-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(154, 116, 66, 0.12) 0%, transparent 70%);
+      --grid-line: rgba(122, 92, 54, 0.11);
+      --grain-opacity: 0.045;
+      --watermark-color: rgba(154, 116, 66, 0.065);
+      --shadow-card: 0 2px 6px rgba(24, 22, 20, 0.05), 0 10px 26px rgba(24, 22, 20, 0.08);
+      --shadow-hover: 0 6px 14px rgba(24, 22, 20, 0.07), 0 18px 36px rgba(154, 116, 66, 0.16);
       --shadow-modal: 0 24px 60px rgba(24, 22, 20, 0.24);
       --swatch: #9A7442;
       --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
@@ -398,6 +401,10 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
       background-repeat: repeat;
     }
+    [data-theme="light"] .showroom-grain {
+      mix-blend-mode: multiply;
+      opacity: 0.045;
+    }
     .site-header, .hero-section, .catalog-main, #contactFooter, #cacheNoticeBanner {
       position: relative;
       z-index: 1;
@@ -597,6 +604,10 @@
       pointer-events: none;
       user-select: none;
       z-index: 0;
+    }
+    [data-theme="light"] .hero-watermark {
+      color: #8B6A40;
+      opacity: .065;
     }
     .hero-inner {
       position: relative;
@@ -2308,7 +2319,7 @@
     // =========================================================
     const THEME_ORDER = ['light', 'midnight', 'walnut'];
     const THEME_PRESETS = {
-      light: { label: 'روشن لوکس', metaColor: '#F7F4EE' },
+      light: { label: 'روشن لوکس', metaColor: '#EFE9DE' },
       midnight: { label: 'شب طلایی', metaColor: '#0D1117' },
       walnut: { label: 'گردویی گرم', metaColor: '#181310' }
     };
