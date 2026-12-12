@@ -1503,14 +1503,29 @@
       background: var(--accent-soft); padding: .55rem .75rem;
       font-size: 11px; line-height: 1.75; color: var(--text-soft);
     }
-    .ai-msg-actions, .ai-followups { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .ai-msg-actions, .ai-followups { display: flex; flex-wrap: wrap; gap: .42rem; }
     .ai-followup-btn {
-      display: inline-flex; align-items: center; gap: .3rem;
+      display: inline-flex; align-items: center; gap: .32rem;
+      max-width: 100%;
       border-radius: 9999px; border: 1px solid var(--border-strong);
-      background: var(--bg-elevated); padding: .38rem .72rem;
-      font-size: 11px; color: var(--text-soft);
+      background: var(--bg-elevated); padding: .4rem .75rem;
+      font-size: 11px; line-height: 1.5; text-align: right; color: var(--text-soft);
+      transition: border-color .16s ease, color .16s ease, background .16s ease;
     }
-    .ai-followup-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ai-followup-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+    .ai-cart-action-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      border-radius: .55rem; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); padding: .42rem .75rem;
+      font-size: 11px; font-weight: 700; color: var(--accent-strong);
+      transition: border-color .14s ease, transform .14s ease;
+    }
+    .ai-cart-action-btn:hover,
+    .ai-cart-action-btn.added {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+    }
     .ai-typing {
       display: inline-flex; align-items: center; gap: .45rem;
       border-radius: .85rem; border: 1px solid var(--border);
@@ -1528,13 +1543,14 @@
 
     /* Admin Modals */
     .admin-dialog { max-width: 52rem; }
-    .admin-body { padding: 1rem; display: flex; flex-direction: column; gap: 1.15rem; }
+    .admin-body { padding: 1rem; display: flex; flex-direction: column; gap: 1.15rem; min-width: 0; overflow-x: hidden; }
     @media (min-width: 640px) { .admin-body { padding: 1.35rem; } }
     .admin-section {
       border-radius: .9rem;
       border: 1px solid var(--border);
       background: var(--bg-soft);
       padding: .95rem;
+      min-width: 0;
     }
     .admin-section-title {
       display: flex; align-items: center; gap: .45rem;
@@ -1574,10 +1590,36 @@
     .chip-action:hover { color: var(--accent); }
     .chip-action.danger { color: var(--danger); }
 
-    .admin-form { display: flex; flex-direction: column; gap: .85rem; }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+    .admin-form { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: .75rem; min-width: 0; }
+    .form-grid-2 > div { min-width: 0; }
     @media (min-width: 640px) { .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .field-label { display: block; margin-bottom: .35rem; font-size: 11px; font-weight: 700; color: var(--text-soft); }
+
+    .admin-specs-box {
+      border-radius: .8rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      min-width: 0;
+    }
+    .admin-specs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .admin-specs-hint {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
     .photo-slot-box {
       border-radius: .8rem;
@@ -1587,10 +1629,34 @@
       display: flex;
       flex-direction: column;
       gap: .5rem;
+      min-width: 0;
     }
-    .upload-row { display: flex; flex-direction: column; gap: .45rem; }
+    .photo-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .photo-slot-head .field-label { margin-bottom: 0; }
+    .photo-slot-tag {
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: .12rem .5rem;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .photo-slot-tag.required {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .upload-row { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
     @media (min-width: 640px) { .upload-row { flex-direction: row; } }
-    .upload-row .field-input { flex: 1; }
+    .upload-row .field-input { flex: 1; min-width: 0; }
     .upload-btn {
       flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
@@ -1599,13 +1665,46 @@
       font-size: .76rem; font-weight: 700; color: var(--accent); white-space: nowrap;
     }
     .upload-btn:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
-    .preview-wrap {
-      display: flex; align-items: center; justify-content: space-between; gap: .65rem;
-      border-radius: .65rem; border: 1px solid var(--border); background: var(--bg-soft); padding: .45rem .6rem;
+    .upload-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
     }
-    .preview-left { display: flex; align-items: center; gap: .6rem; min-width: 0; }
-    .preview-thumb { width: 3.1rem; height: 2.5rem; border-radius: .45rem; object-fit: cover; border: 1px solid var(--border); }
-    .preview-label { font-size: 11px; color: var(--text-muted); }
+    .upload-progress-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .upload-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: var(--accent);
+      transition: width .18s ease;
+    }
+    .upload-progress-pct {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 2.3rem;
+      text-align: left;
+    }
+    .preview-wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: .55rem;
+      border-radius: .65rem; border: 1px solid var(--border); background: var(--bg-soft); padding: .48rem .58rem;
+      min-width: 0;
+    }
+    .preview-left { display: flex; align-items: center; gap: .6rem; min-width: 0; flex: 1; }
+    .preview-thumb { width: 3.9rem; height: 2.95rem; flex-shrink: 0; border-radius: .45rem; object-fit: cover; border: 1px solid var(--border); background: var(--bg-input); }
+    .preview-meta { display: flex; flex-direction: column; gap: .12rem; min-width: 0; flex: 1; }
+    .preview-label { font-size: 11px; font-weight: 700; color: var(--text); }
+    .preview-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-actions { display: flex; align-items: center; gap: .35rem; flex-shrink: 0; }
+    .preview-actions .small-pill-btn { padding: .34rem .58rem; font-size: 10.5px; }
+    .preview-actions .small-pill-btn.danger { color: var(--danger); border-color: var(--danger-border); }
     .upload-status {
       border-radius: .6rem; border: 1px solid var(--border);
       background: var(--bg-soft); padding: .45rem .65rem;
@@ -2049,7 +2148,7 @@
 
       <form id="aiChatForm" class="ai-composer">
         <label for="aiChatInput" class="sr-only">سوال خود را بپرسید</label>
-        <input id="aiChatInput" type="text" autocomplete="off" maxlength="400" placeholder="مثلاً: میز مدیریت برای اتاق ۲۰ متری..." class="field-input">
+        <input id="aiChatInput" type="text" autocomplete="off" maxlength="400" placeholder="مثلاً: میز مدیریت لوکس یا میز کنفرانس ۱۲ نفره..." class="field-input">
         <button id="aiChatSendBtn" type="submit" class="btn-primary ai-send-btn">
           <i data-lucide="send" class="icon-sm"></i>
           <span>ارسال</span>
@@ -2144,49 +2243,105 @@
 
             <!-- Photo 1 -->
             <div class="photo-slot-box">
-              <label for="prodImage" class="field-label">تصویر اول (اصلی و الزامی)</label>
+              <div class="photo-slot-head">
+                <label for="prodImage" class="field-label">تصویر اصلی</label>
+                <span class="photo-slot-tag required">الزامی</span>
+              </div>
               <div class="upload-row">
-                <input id="prodImage" type="text" maxlength="500" required placeholder="آدرس تصویر یا آپلود از دستگاه" class="field-input ltr-input">
+                <input id="prodImage" type="text" maxlength="500" required placeholder="آدرس تصویر یا انتخاب از گوشی" class="field-input ltr-input">
                 <input id="prodImageFile" type="file" accept="image/*" class="hidden">
                 <button id="uploadImageButton" type="button" class="upload-btn">
                   <i data-lucide="upload-cloud" class="icon-sm"></i>
                   <span>آپلود تصویر ۱</span>
                 </button>
               </div>
+              <div id="uploadProgressWrap1" class="upload-progress-wrap hidden">
+                <div class="upload-progress-track">
+                  <div id="uploadProgressFill1" class="upload-progress-fill"></div>
+                </div>
+                <span id="uploadProgressPct1" class="upload-progress-pct">۰٪</span>
+              </div>
               <div id="imagePreviewWrap1" class="preview-wrap hidden">
                 <div class="preview-left">
-                  <img id="imagePreviewThumb1" src="" alt="پیش‌نمایش تصویر ۱" class="preview-thumb">
-                  <span class="preview-label">تصویر اول</span>
+                  <img id="imagePreviewThumb1" src="" alt="پیش‌نمایش تصویر اصلی" class="preview-thumb">
+                  <div class="preview-meta">
+                    <span class="preview-label">تصویر اصلی</span>
+                    <span id="imagePreviewMeta1" class="preview-sub">آماده نمایش در کارت محصول</span>
+                  </div>
                 </div>
-                <button id="clearPhoto1Btn" type="button" class="small-pill-btn">حذف</button>
+                <div class="preview-actions">
+                  <button id="replacePhoto1Btn" type="button" class="small-pill-btn">تغییر</button>
+                  <button id="clearPhoto1Btn" type="button" class="small-pill-btn danger">حذف</button>
+                </div>
               </div>
               <p id="uploadStatusMessage1" class="upload-status hidden"></p>
             </div>
 
             <!-- Photo 2 (Optional) -->
             <div class="photo-slot-box">
-              <label for="prodImage2" class="field-label">تصویر دوم (اختیاری — زاویه دوم یا جزئیات)</label>
+              <div class="photo-slot-head">
+                <label for="prodImage2" class="field-label">تصویر دوم / زاویه دیگر</label>
+                <span class="photo-slot-tag">اختیاری</span>
+              </div>
               <div class="upload-row">
-                <input id="prodImage2" type="text" maxlength="500" placeholder="آدرس تصویر دوم (اختیاری)" class="field-input ltr-input">
+                <input id="prodImage2" type="text" maxlength="500" placeholder="آدرس تصویر دوم یا انتخاب از گوشی" class="field-input ltr-input">
                 <input id="prodImage2File" type="file" accept="image/*" class="hidden">
                 <button id="uploadImage2Button" type="button" class="upload-btn">
                   <i data-lucide="upload-cloud" class="icon-sm"></i>
                   <span>آپلود تصویر ۲</span>
                 </button>
               </div>
+              <div id="uploadProgressWrap2" class="upload-progress-wrap hidden">
+                <div class="upload-progress-track">
+                  <div id="uploadProgressFill2" class="upload-progress-fill"></div>
+                </div>
+                <span id="uploadProgressPct2" class="upload-progress-pct">۰٪</span>
+              </div>
               <div id="imagePreviewWrap2" class="preview-wrap hidden">
                 <div class="preview-left">
-                  <img id="imagePreviewThumb2" src="" alt="پیش‌نمایش تصویر ۲" class="preview-thumb">
-                  <span class="preview-label">تصویر دوم</span>
+                  <img id="imagePreviewThumb2" src="" alt="پیش‌نمایش تصویر دوم" class="preview-thumb">
+                  <div class="preview-meta">
+                    <span class="preview-label">تصویر دوم / زاویه دیگر</span>
+                    <span id="imagePreviewMeta2" class="preview-sub">نمایش در گالری جزئیات</span>
+                  </div>
                 </div>
-                <button id="clearPhoto2Btn" type="button" class="small-pill-btn">حذف</button>
+                <div class="preview-actions">
+                  <button id="replacePhoto2Btn" type="button" class="small-pill-btn">تغییر</button>
+                  <button id="clearPhoto2Btn" type="button" class="small-pill-btn danger">حذف</button>
+                </div>
               </div>
               <p id="uploadStatusMessage2" class="upload-status hidden"></p>
             </div>
 
+            <!-- Structured Specs (Serialized seamlessly into existing info column) -->
+            <div class="admin-specs-box">
+              <div class="admin-specs-head">
+                <span>مشخصات فنی استاندارد</span>
+                <span class="admin-specs-hint">ثبت خودکار و یکدست در کارت و جزئیات</span>
+              </div>
+              <div class="form-grid-2">
+                <div>
+                  <label for="prodSpecModel" class="field-label">کد مدل</label>
+                  <input id="prodSpecModel" type="text" maxlength="40" dir="auto" placeholder="مثال: AS-420" class="field-input">
+                </div>
+                <div>
+                  <label for="prodSpecDims" class="field-label">ابعاد</label>
+                  <input id="prodSpecDims" type="text" maxlength="80" placeholder="مثال: 220×100 سانتی‌متر" class="field-input">
+                </div>
+                <div>
+                  <label for="prodSpecMaterial" class="field-label">متریال و روکش</label>
+                  <input id="prodSpecMaterial" type="text" maxlength="120" placeholder="مثال: چوب گردوی طبیعی + پایه فلزی برنز" class="field-input">
+                </div>
+                <div>
+                  <label for="prodSpecCustom" class="field-label">ویژگی / سفارشی‌سازی</label>
+                  <input id="prodSpecCustom" type="text" maxlength="140" placeholder="مثال: تغییر ابعاد و رنگ، داکت کابل مخفی" class="field-input">
+                </div>
+              </div>
+            </div>
+
             <div>
-              <label for="prodInfo" class="field-label">مشخصات فنی و توضیحات</label>
-              <textarea id="prodInfo" rows="4" maxlength="1500" required placeholder="ابعاد، متریال، رنگ‌بندی، گارانتی و سایر توضیحات..." class="field-input"></textarea>
+              <label for="prodInfo" class="field-label">توضیحات تکمیلی (اختیاری در صورت تکمیل مشخصات بالا)</label>
+              <textarea id="prodInfo" rows="3" maxlength="1200" placeholder="توضیحات تکمیلی، گارانتی، ست صندلی پیشنهادی و نکات اجرایی..." class="field-input"></textarea>
             </div>
 
             <div class="form-actions">
@@ -3135,26 +3290,41 @@
       catch (_) { return responseText; }
     }
 
-    async function storageUploadFile(bucket, filePath, blob, contentType) {
+    async function storageUploadFile(bucket, filePath, blob, contentType, onProgress = null) {
       const session = await getValidSession();
       if (!session?.access_token) throw new Error('AUTH_REQUIRED');
       const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
       const uploadUrl = `${supabaseBaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${encodedPath}`;
-      const res = await fetch(uploadUrl, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${session.access_token}`,
-          'Content-Type': contentType,
-          'cache-control': 'max-age=3600',
-          'x-upsert': 'true'
-        },
-        body: blob
+
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', uploadUrl, true);
+        xhr.setRequestHeader('apikey', SUPABASE_ANON_KEY);
+        xhr.setRequestHeader('Authorization', `Bearer ${session.access_token}`);
+        xhr.setRequestHeader('Content-Type', contentType);
+        xhr.setRequestHeader('cache-control', 'max-age=3600');
+        xhr.setRequestHeader('x-upsert', 'true');
+
+        if (typeof onProgress === 'function' && xhr.upload) {
+          xhr.upload.onprogress = event => {
+            if (event.lengthComputable && event.total > 0) {
+              onProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)));
+            }
+          };
+        }
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve();
+          } else {
+            reject(new Error(extractSupabaseError(xhr.responseText, xhr.status)));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Network error during upload'));
+        xhr.onabort = () => reject(new Error('Upload aborted'));
+        xhr.send(blob);
       });
-      if (!res.ok) {
-        const rawText = await res.text().catch(() => '');
-        throw new Error(extractSupabaseError(rawText, res.status));
-      }
+
       return `${supabaseBaseUrl}/storage/v1/object/public/${encodeURIComponent(bucket)}/${encodedPath}`;
     }
 
@@ -3435,12 +3605,80 @@
     }
 
     // =========================================================
-    // 2-SLOT DIRECT IMAGE UPLOAD & PREVIEW
+    // 2-SLOT DIRECT IMAGE UPLOAD & INSTANT PREVIEW
     // =========================================================
     const PHOTO_SLOTS = {
-      1: { inputId: 'prodImage', fileId: 'prodImageFile', btnId: 'uploadImageButton', wrapId: 'imagePreviewWrap1', thumbId: 'imagePreviewThumb1', statusId: 'uploadStatusMessage1', label: 'آپلود تصویر ۱' },
-      2: { inputId: 'prodImage2', fileId: 'prodImage2File', btnId: 'uploadImage2Button', wrapId: 'imagePreviewWrap2', thumbId: 'imagePreviewThumb2', statusId: 'uploadStatusMessage2', label: 'آپلود تصویر ۲' }
+      1: {
+        inputId: 'prodImage',
+        fileId: 'prodImageFile',
+        btnId: 'uploadImageButton',
+        wrapId: 'imagePreviewWrap1',
+        thumbId: 'imagePreviewThumb1',
+        metaId: 'imagePreviewMeta1',
+        progressWrapId: 'uploadProgressWrap1',
+        progressFillId: 'uploadProgressFill1',
+        progressPctId: 'uploadProgressPct1',
+        statusId: 'uploadStatusMessage1',
+        label: 'آپلود تصویر ۱',
+        defaultMeta: 'تصویر اصلی کارت'
+      },
+      2: {
+        inputId: 'prodImage2',
+        fileId: 'prodImage2File',
+        btnId: 'uploadImage2Button',
+        wrapId: 'imagePreviewWrap2',
+        thumbId: 'imagePreviewThumb2',
+        metaId: 'imagePreviewMeta2',
+        progressWrapId: 'uploadProgressWrap2',
+        progressFillId: 'uploadProgressFill2',
+        progressPctId: 'uploadProgressPct2',
+        statusId: 'uploadStatusMessage2',
+        label: 'آپلود تصویر ۲',
+        defaultMeta: 'گالری زاویه دوم'
+      }
     };
+
+    const slotObjectUrls = { 1: null, 2: null };
+    const slotProgressTimers = { 1: null, 2: null };
+
+    function formatBytesLabel(bytes) {
+      const size = Number(bytes || 0);
+      const raw = size >= 1024 * 1024
+        ? `${(size / (1024 * 1024)).toFixed(1)} MB`
+        : (size >= 1024 ? `${Math.round(size / 1024)} KB` : `${size} B`);
+      return `\u2066${raw}\u2069`;
+    }
+
+    function revokeSlotObjectUrl(slot) {
+      if (slotObjectUrls[slot]) {
+        try { URL.revokeObjectURL(slotObjectUrls[slot]); } catch (_) {}
+        slotObjectUrls[slot] = null;
+      }
+    }
+
+    function setUploadProgress(slot, percent = null) {
+      const cfg = PHOTO_SLOTS[slot];
+      if (!cfg) return;
+      if (slotProgressTimers[slot]) {
+        clearTimeout(slotProgressTimers[slot]);
+        slotProgressTimers[slot] = null;
+      }
+      const wrap = $(cfg.progressWrapId);
+      const fill = $(cfg.progressFillId);
+      const pctEl = $(cfg.progressPctId);
+      if (!wrap || !fill || !pctEl) return;
+
+      if (percent === null || percent === undefined) {
+        fill.style.width = '0%';
+        pctEl.textContent = '۰٪';
+        wrap.classList.add('hidden');
+        return;
+      }
+      const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+      wrap.classList.remove('hidden');
+      fill.style.width = `${clamped}%`;
+      pctEl.textContent = `${clamped.toLocaleString('fa-IR')}٪`;
+    }
 
     function setUploadStatus(slot, message = '', type = 'info') {
       const cfg = PHOTO_SLOTS[slot];
@@ -3455,7 +3693,7 @@
       el.textContent = message;
     }
 
-    function compressImageIfNeeded(file, maxBytes = 3.5 * 1024 * 1024, maxDimension = 1600) {
+    function compressImageIfNeeded(file, maxBytes = 2 * 1024 * 1024, maxDimension = 1600) {
       return new Promise(resolve => {
         if (!file || file.size <= maxBytes || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type || '')) {
           resolve(file);
@@ -3488,15 +3726,26 @@
       });
     }
 
-    function updateFormImagePreview(slot, url, { fromStorageUpload = false } = {}) {
+    function updateFormImagePreview(slot, url, { fromStorageUpload = false, isLocalObjectUrl = false, metaText = '' } = {}) {
       const cfg = PHOTO_SLOTS[slot];
       if (!cfg) return;
       const wrap = $(cfg.wrapId);
       const thumb = $(cfg.thumbId);
-      if (!isSafeImagePath(url)) {
+      const metaEl = $(cfg.metaId);
+      const cleaned = String(url || '').trim();
+
+      if (!isLocalObjectUrl) {
+        revokeSlotObjectUrl(slot);
+      }
+
+      if (!cleaned || (!isLocalObjectUrl && !isSafeImagePath(cleaned))) {
         wrap.classList.add('hidden');
+        thumb.removeAttribute('src');
+        if (metaEl) metaEl.textContent = cfg.defaultMeta;
         return;
       }
+
+      if (metaEl) metaEl.textContent = metaText || cfg.defaultMeta;
       thumb.onerror = () => {
         wrap.classList.add('hidden');
         if (fromStorageUpload) {
@@ -3504,15 +3753,19 @@
         }
       };
       thumb.onload = () => wrap.classList.remove('hidden');
-      thumb.src = url.trim();
+      thumb.src = cleaned;
     }
 
     function clearPhotoSlot(slot) {
       const cfg = PHOTO_SLOTS[slot];
       if (!cfg) return;
+      revokeSlotObjectUrl(slot);
       $(cfg.inputId).value = '';
       $(cfg.fileId).value = '';
+      $(cfg.thumbId).removeAttribute('src');
+      if ($(cfg.metaId)) $(cfg.metaId).textContent = cfg.defaultMeta;
       $(cfg.wrapId).classList.add('hidden');
+      setUploadProgress(slot, null);
       setUploadStatus(slot, '');
     }
 
@@ -3521,10 +3774,6 @@
       if (!cfg || !file) return;
       setUploadStatus(slot, '');
 
-      if (!SUPABASE_CONFIGURED) {
-        setUploadStatus(slot, 'اتصال Supabase فعال نیست.', 'error');
-        return;
-      }
       if (file.type && !file.type.startsWith('image/')) {
         setUploadStatus(slot, 'فایل تصویری معتبر (JPG، PNG یا WebP) انتخاب کنید.', 'error');
         return;
@@ -3534,26 +3783,57 @@
         return;
       }
 
+      // Instant local thumbnail preview before compression/upload
+      revokeSlotObjectUrl(slot);
+      const localPreviewUrl = URL.createObjectURL(file);
+      slotObjectUrls[slot] = localPreviewUrl;
+      updateFormImagePreview(slot, localPreviewUrl, {
+        isLocalObjectUrl: true,
+        metaText: `${file.name} · ${formatBytesLabel(file.size)}`
+      });
+
+      if (!SUPABASE_CONFIGURED) {
+        setUploadStatus(slot, 'اتصال Supabase فعال نیست.', 'error');
+        return;
+      }
+
       const btn = $(cfg.btnId);
       btn.disabled = true;
       btn.replaceChildren(createSvgIcon('loader-2', 'icon-sm spin'), createElement('span', '', 'در حال آپلود...'));
 
       try {
-        setUploadStatus(slot, 'در حال ارسال تصویر...', 'info');
+        setUploadProgress(slot, 15);
+        setUploadStatus(slot, 'در حال بررسی و بهینه‌سازی تصویر...', 'info');
         const payload = await compressImageIfNeeded(file);
         const isCompressed = payload !== file;
+        const sizeNote = isCompressed
+          ? `از ${formatBytesLabel(file.size)} به ${formatBytesLabel(payload.size)}`
+          : formatBytesLabel(file.size);
+
+        setUploadProgress(slot, 35);
+        setUploadStatus(slot, isCompressed ? `فشرده‌سازی انجام شد (${sizeNote}) — در حال آپلود...` : `در حال آپلود تصویر (${sizeNote})...`, 'info');
+
         const rawExt = isCompressed ? 'jpg' : (file.name.includes('.') ? file.name.split('.').pop() : (file.type?.split('/')[1] || 'jpg'));
         const ext = String(rawExt || 'jpg').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'jpg';
         const contentType = isCompressed ? 'image/jpeg' : (file.type || (ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg'));
         const fileName = `catalog/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const publicUrl = await storageUploadFile(STORAGE_BUCKET, fileName, payload, contentType);
 
+        const publicUrl = await storageUploadFile(STORAGE_BUCKET, fileName, payload, contentType, pct => {
+          setUploadProgress(slot, 35 + Math.round(pct * 0.63));
+        });
+
+        setUploadProgress(slot, 100);
         $(cfg.inputId).value = publicUrl;
-        updateFormImagePreview(slot, publicUrl, { fromStorageUpload: true });
-        setUploadStatus(slot, 'تصویر با موفقیت آپلود شد.', 'success');
+        updateFormImagePreview(slot, publicUrl, {
+          fromStorageUpload: true,
+          metaText: `آپلود کامل (${sizeNote})`
+        });
+        setUploadStatus(slot, `تصویر با موفقیت آپلود شد (${sizeNote}).`, 'success');
+        slotProgressTimers[slot] = setTimeout(() => setUploadProgress(slot, null), 900);
         showToast('تصویر در Storage آپلود شد.');
       } catch (error) {
         console.error('خطای آپلود تصویر:', error);
+        setUploadProgress(slot, null);
         const rawMsg = String(error?.message || error || '');
         const msg = rawMsg === 'AUTH_REQUIRED'
           ? 'نشست مدیر منقضی شده است؛ لطفاً دوباره وارد شوید.'
@@ -3848,7 +4128,7 @@
 
         const content = createElement('div', 'product-body');
         content.appendChild(createElement('h3', 'product-title', product.name));
-        content.appendChild(createElement('p', 'product-info', product.info));
+        content.appendChild(createElement('p', 'product-info', String(product.info || '').replace(/\s*\r?\n+\s*/g, ' · ')));
 
         const footer = createElement('div', 'product-footer');
         const qty = getCartItemQty(product.id);
@@ -3953,7 +4233,13 @@
 
       const rawSegments = text
         .split(/\r?\n|[|•]+/)
-        .flatMap(part => part.split(/[،,](?=\s*[^،,]{3,})/))
+        .flatMap(part => {
+          const trimmed = part.trim();
+          const hasSingleKv = /^[^:：]{2,24}\s*[:：]\s*.+$/.test(trimmed);
+          const hasMultipleKvs = /[،,]\s*[^:：،,]{2,24}\s*[:：]/.test(trimmed);
+          if (hasSingleKv && !hasMultipleKvs) return [trimmed];
+          return trimmed.split(/[،,](?=\s*[^،,]{3,})/);
+        })
         .map(part => part.replace(/^[-–—*•\s]+/, '').trim())
         .filter(Boolean);
 
@@ -3962,7 +4248,7 @@
 
       rawSegments.forEach(seg => {
         const kvMatch = seg.match(/^([^:：]{2,24})\s*[:：]\s*(.+)$/);
-        if (kvMatch && kvMatch[2].trim().length <= 80) {
+        if (kvMatch && kvMatch[2].trim().length <= 140) {
           keyValueSpecs.push({ label: kvMatch[1].trim(), value: kvMatch[2].trim() });
         } else {
           narrativeParts.push(seg);
@@ -4128,6 +4414,64 @@
       await deleteCategoryFromSupabase(category);
     }
 
+    const STRUCTURED_SPEC_DEFS = [
+      { id: 'prodSpecModel', label: 'کد مدل', aliases: ['کد مدل', 'کد', 'مدل', 'code', 'model'] },
+      { id: 'prodSpecDims', label: 'ابعاد', aliases: ['ابعاد', 'سایز', 'اندازه', 'dimensions', 'size'] },
+      { id: 'prodSpecMaterial', label: 'متریال و روکش', aliases: ['متریال و روکش', 'متریال', 'جنس', 'روکش', 'material'] },
+      { id: 'prodSpecCustom', label: 'ویژگی / سفارشی‌سازی', aliases: ['ویژگی / سفارشی‌سازی', 'ویژگی و سفارشی‌سازی', 'سفارشی‌سازی', 'سفارشی سازی', 'ویژگی', 'ویژگی‌ها', 'ویژگی ها', 'امکانات'] }
+    ];
+
+    function serializeProductInfoFromForm() {
+      const lines = [];
+      STRUCTURED_SPEC_DEFS.forEach(def => {
+        const val = String($(def.id)?.value || '').trim().replace(/\r?\n+/g, ' ');
+        if (val) lines.push(`${def.label}: ${val}`);
+      });
+      const extra = String($('prodInfo')?.value || '').trim();
+      if (extra) lines.push(extra);
+      return lines.join('\n').slice(0, 1500);
+    }
+
+    function parseProductInfoToFields(rawInfo) {
+      const fields = {
+        prodSpecModel: '',
+        prodSpecDims: '',
+        prodSpecMaterial: '',
+        prodSpecCustom: ''
+      };
+      const extraLines = [];
+      const text = String(rawInfo || '').trim();
+      if (!text) return { fields, extra: '' };
+
+      const segments = text
+        .split(/\r?\n|[|•]+/)
+        .flatMap(part => {
+          const trimmed = part.trim();
+          const hasMultipleKvs = /[،,]\s*[^:：،,]{2,24}\s*[:：]/.test(trimmed);
+          return hasMultipleKvs ? trimmed.split(/[،,](?=\s*[^:：،,]{2,24}\s*[:：])/) : [trimmed];
+        })
+        .map(part => part.replace(/^[-–—*•\s]+/, '').trim())
+        .filter(Boolean);
+
+      segments.forEach(seg => {
+        const kvMatch = seg.match(/^([^:：]{2,24})\s*[:：]\s*(.+)$/);
+        if (kvMatch) {
+          const normKey = normalizeText(kvMatch[1]);
+          const val = kvMatch[2].trim();
+          const matchedDef = STRUCTURED_SPEC_DEFS.find(def =>
+            def.aliases.some(alias => normalizeText(alias) === normKey)
+          );
+          if (matchedDef && !fields[matchedDef.id]) {
+            fields[matchedDef.id] = val;
+            return;
+          }
+        }
+        extraLines.push(seg);
+      });
+
+      return { fields, extra: extraLines.join('\n') };
+    }
+
     async function handleProductSubmit(event) {
       event.preventDefault();
       if (isSaving) return;
@@ -4137,10 +4481,10 @@
       const category = $('prodCategory').value;
       const photo1 = $('prodImage').value.trim();
       const photo2 = $('prodImage2').value.trim();
-      const info = $('prodInfo').value.trim();
+      const info = serializeProductInfoFromForm();
 
       if (!name || !category || !photo1 || !info) {
-        showToast('نام، دسته‌بندی، تصویر اول و مشخصات الزامی هستند.', 'error');
+        showToast('نام، دسته‌بندی، تصویر اصلی و حداقل یکی از مشخصات یا توضیحات الزامی هستند.', 'error');
         return;
       }
       if (!isSafeImagePath(photo1) || (photo2 && !isSafeImagePath(photo2))) {
@@ -4168,13 +4512,17 @@
       const product = products.find(p => String(p.id) === String(productId));
       if (!product) return;
       const photos = parseProductImages(product.images?.length ? product.images : product.image);
+      const { fields, extra } = parseProductInfoToFields(product.info);
 
       $('editProductId').value = String(product.id);
       $('prodName').value = product.name;
       $('prodCategory').value = product.category;
       $('prodImage').value = photos[0] || '';
       $('prodImage2').value = photos[1] || '';
-      $('prodInfo').value = product.info;
+      STRUCTURED_SPEC_DEFS.forEach(def => {
+        if ($(def.id)) $(def.id).value = fields[def.id] || '';
+      });
+      $('prodInfo').value = extra;
 
       updateFormImagePreview(1, photos[0] || '');
       updateFormImagePreview(2, photos[1] || '');
@@ -4372,10 +4720,10 @@
     }
 
     const PERSIAN_INTENT_GROUPS = [
-      { keywords: ['مدیریت', 'مدیر', 'رئیس', 'اجرایی', 'لوکس', 'executive', 'vip'], boost: ['مدیریت', 'مدیریتی', 'امپریال', 'لوکس', 'ریاست', 'چرم', 'چوب'], advice: 'برای اتاق مدیریت، میز مدیریتی با روکش چوب طبیعی و داکت کابل مخفی در کنار صندلی چرمی پشتی بلند هم ارگونومی و هم وقار فضا را حفظ می‌کند.', tip: 'نورپردازی گرم (۳۰۰۰ کلوین) و حفظ حداقل ۱۲۰ سانتی‌متر فضای آزاد پشت میز مدیریت پیشنهاد می‌شود.' },
-      { keywords: ['کنفرانس', 'جلسه', 'میتینگ', 'مذاکره'], boost: ['کنفرانس', 'جلسه', 'مذاکره', 'نفره'], advice: 'برای اتاق کنفرانس، میز متناسب با تعداد نفرات (حدود ۷۰ سانتی‌متر به ازای هر نفر) همراه با پنل برق توکار بهترین کارایی را دارد.', tip: 'حداقل ۱۱۰ سانتی‌متر فضای رفت‌وآمد در اطراف میز کنفرانس در نظر بگیرید.' },
-      { keywords: ['ارگونومیک', 'کمر', 'کمردرد', 'طبی', 'طولانی', 'صندلی'], boost: ['ارگونومیک', 'طبی', 'توری', 'مش', 'صندلی', 'تنظیم'], advice: 'برای کار طولانی، صندلی ارگونومیک با پشتی مش تنفس‌پذیر، تنظیم گودی کمر و مکانیزم سینکرون بهترین انتخاب است.', tip: 'تنظیم ارتفاع به‌گونه‌ای که زاویه زانو حدود ۹۰ درجه باشد فشار کمری را کاهش می‌دهد.' },
-      { keywords: ['چوب', 'گردو', 'بلوط', 'رنگ', 'چرم', 'نور کم'], boost: ['چوب', 'بلوط', 'گردو', 'چرم', 'مدرن'], advice: 'چوب گردوی تیره با چرم کرم یا زغالی هماهنگی کلاسیک دارد؛ برای اتاق‌های کم‌نور چوب بلوط عسلی با پایه مشکی مات فضا را بازتر می‌کند.', tip: 'هماهنگی رنگ یراق‌آلات بین میز، صندلی و کتابخانه یکپارچگی فضا را حفظ می‌کند.' }
+      { keywords: ['مدیریت', 'مدیرعامل', 'مدیر', 'رئیس', 'اجرایی', 'لوکس', 'executive', 'vip'], boost: ['مدیریت', 'مدیریتی', 'مدیرعامل', 'امپریال', 'لوکس', 'ریاست', 'چرم', 'چوب', 'ست'], advice: 'برای اتاق مدیرعامل، میز مدیریتی با روکش چوب طبیعی و فایلینگ جانبی هماهنگ جلوه رسمی فضا را تکمیل می‌کند.', tip: 'ابعاد و رنگ روکش میزهای مدیریتی بر اساس متراژ اتاق شما قابل سفارشی‌سازی است.' },
+      { keywords: ['کنفرانس', 'جلسه', 'میتینگ', 'مذاکره', '۱۲', '12', '۱۰', '10', '۸', '8', 'نفره'], boost: ['کنفرانس', 'جلسه', 'مذاکره', 'نفره', 'میز'], advice: 'برای میز کنفرانس ۱۲ نفره حدود ۴۲۰ تا ۴۶۰ سانتی‌متر طول با پنل برق توکار استاندارد است.', tip: 'حداقل ۱۱۰ سانتی‌متر فضای آزاد در اطراف میز جلسه برای تردد راحت صندلی‌ها در نظر بگیرید.' },
+      { keywords: ['سفارشی', 'سفارش', 'تغییر', 'ابعاد', 'اندازه', 'رنگ', 'متریال', 'روکش', 'چوب', 'گردو', 'بلوط', 'چرم'], boost: ['چوب', 'بلوط', 'گردو', 'چرم', 'مدرن', 'فلزی'], advice: 'تمامی مدل‌های آرام صبا با امکان تغییر ابعاد، رنگ روکش چوب (گردو، بلوط و...) و نوع پایه قابل تولید سفارشی هستند.', tip: 'برای دریافت پیش‌فاکتور دقیق، مدل منتخب را به «سبد استعلام واتساپ» اضافه کنید.' },
+      { keywords: ['ارگونومیک', 'کمر', 'کمردرد', 'طبی', 'طولانی', 'صندلی'], boost: ['ارگونومیک', 'طبی', 'توری', 'مش', 'صندلی', 'تنظیم'], advice: 'برای کاربری طولانی، صندلی ارگونومیک با مکانیزم سینکرون و تنظیم گودی کمر انتخاب اصولی‌تری است.', tip: 'هماهنگی روکش چرم صندلی با رنگ میز مدیریتی یکپارچگی بصری اتاق را حفظ می‌کند.' }
     ];
 
     function buildLocalSmartAdvice(query) {
@@ -4387,10 +4735,10 @@
 
       if (/^(سلام|درود|وقت بخیر|hi|hello)\b/.test(normalized) && tokens.length <= 3) {
         return {
-          reply: 'سلام و وقت بخیر! بفرمایید چه فضایی را تجهیز می‌کنید (اتاق مدیریت، کنفرانس یا کارمندی) و متراژ تقریبی آن چقدر است تا مدل‌های متناسب را معرفی کنم.',
+          reply: 'سلام و وقت بخیر. برای معرفی دقیق‌ترین مدل‌های کاتالوگ، فضا و کاربری مورد نظرتان (اتاق مدیرعامل، کنفرانس یا تعداد نفرات) را بفرمایید.',
           recommendations: products.slice(0, 2).map(product => ({ product, reason: `مدل منتخب در دسته «${product.category}»` })),
-          designTip: 'ذکر متراژ و نور اتاق به انتخاب دقیق‌تر ابعاد و رنگ چوب کمک می‌کند.',
-          followUps: ['ست اتاق مدیریت ۲۰ متری', 'صندلی ارگونومیک کار طولانی', 'ترکیب رنگ چوب و چرم'],
+          designTip: 'تمامی مدل‌ها با امکان تغییر ابعاد و رنگ روکش تولید می‌شوند؛ برای استعلام رسمی به «سبد استعلام واتساپ» اضافه کنید.',
+          followUps: ['میز مدیریت لوکس', 'میز کنفرانس ۱۲ نفره', 'امکان تغییر ابعاد و رنگ'],
           isLiveAi: false
         };
       }
@@ -4399,9 +4747,9 @@
       let areaNote = '';
       if (areaMatch) {
         const latinNum = Number(areaMatch[1].replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
-        if (latinNum > 0 && latinNum <= 14) areaNote = `برای متراژ حدود ${areaMatch[1]} متر، میز ۱۶۰ تا ۱۸۰ سانتی‌متری با فرم مینیمال بهترین تناسب را دارد. `;
-        else if (latinNum > 14 && latinNum <= 28) areaNote = `در متراژ ${areaMatch[1]} متر، میز ۲۰۰ تا ۲۲۰ سانتی‌متری همراه با نیم‌ست ۲ نفره چیدمان استانداردی می‌سازد. `;
-        else if (latinNum > 28) areaNote = `در فضای بزرگ ${areaMatch[1]} متری، میز مدیریتی ۲۴۰ سانتی‌متری در کنار میز جلسه کوچک تعادل متوازنی ایجاد می‌کند. `;
+        if (latinNum > 0 && latinNum <= 14) areaNote = `برای متراژ حدود ${areaMatch[1]} متر، میز ۱۶۰ تا ۱۸۰ سانتی‌متری چیدمان متعادلی می‌سازد. `;
+        else if (latinNum > 14 && latinNum <= 28) areaNote = `در متراژ ${areaMatch[1]} متر، میز ۲۰۰ تا ۲۲۰ سانتی‌متری با ال جانبی انتخاب استانداردی است. `;
+        else if (latinNum > 28) areaNote = `در فضای ${areaMatch[1]} متری، ست کامل مدیریتی ۲۴۰ سانتی‌متری همراه با نیم‌ست جلسه پیشنهاد می‌شود. `;
       }
 
       PERSIAN_INTENT_GROUPS.forEach(group => {
@@ -4429,25 +4777,59 @@
         .sort((a, b) => b.score - a.score)
         .slice(0, 4);
 
-      const coreAdvice = `${areaNote}${matchedAdvices.join(' ')}`.trim();
+      const coreAdvice = `${areaNote}${matchedAdvices[0] || ''}`.trim();
+      const needsClarification = !areaMatch && !/[۰-۹0-9]+\s*نفر/.test(query);
+      const clarifyLine = needsClarification ? '\nمتراژ تقریبی اتاق یا رنگ چوب مدنظرتان چیست؟' : '';
+
       if (scored.length) {
         return {
-          reply: coreAdvice ? `${coreAdvice}\n\nمدل‌های متناسب از کلکسیون زنده:` : `پیشنهادهای متناسب برای «${query}»:`,
+          reply: `${coreAdvice ? `${coreAdvice}\n` : ''}مدل‌های واقعی متناسب از کاتالوگ را می‌توانید به «سبد استعلام واتساپ» اضافه کنید.${clarifyLine}`,
           recommendations: scored.map(({ product }) => ({ product, reason: `متناسب در دسته «${product.category}»` })),
-          designTip: matchedTip || 'امکان سفارشی‌سازی ابعاد و رنگ روکش برای تمامی مدل‌ها وجود دارد.',
-          followUps: ['مدل مناسب فضای کوچک‌تر', 'پیشنهاد رنگ چوب و چرم'],
+          designTip: matchedTip || 'امکان تغییر ابعاد و رنگ روکش برای سفارش رسمی فعال است.',
+          followUps: ['میز کنفرانس ۱۲ نفره', 'امکان تغییر ابعاد و رنگ'],
           isLiveAi: false
         };
       }
 
       const fallbackSample = products.slice(0, 2);
       return {
-        reply: coreAdvice || 'برای انتخاب دقیق‌تر، متراژ اتاق یا نوع کاربری مورد نظر خود را بنویسید یا مدل‌های زیر را بررسی کنید.',
-        recommendations: fallbackSample.map(product => ({ product, reason: `از مدل‌های دسته «${product.category}»` })),
-        designTip: matchedTip || 'ارسال پلان یا متراژ اتاق در واتساپ به طراحی دقیق‌تر کمک می‌کند.',
-        followUps: ['اتاق مدیریت ۲۰ متری', 'صندلی ارگونومیک کار طولانی'],
+        reply: `${coreAdvice || 'برای پیشنهاد دقیق از مدل‌های موجود، کاربری اتاق یا متراژ تقریبی را بفرمایید.'}\nدر صورت تمایل مدل‌های زیر را به «سبد استعلام واتساپ» اضافه کنید.`,
+        recommendations: fallbackSample.map(product => ({ product, reason: `از مدل‌های موجود دسته «${product.category}»` })),
+        designTip: matchedTip || 'تمامی محصولات با ابعاد و متریال سفارشی قابل تولید هستند.',
+        followUps: ['میز مدیریت لوکس', 'ست کامل اتاق مدیرعامل'],
         isLiveAi: false
       };
+    }
+
+    function addRecommendedToQuoteCart(recommendations) {
+      if (!Array.isArray(recommendations) || !recommendations.length) return;
+      let addedCount = 0;
+      recommendations.forEach(({ product }) => {
+        if (!product) return;
+        const id = String(product.id);
+        const thumb = parseProductImages(product.image)[0] || '';
+        const existing = quoteCart.find(i => i.id === id);
+        if (existing) {
+          existing.qty += 1;
+          existing.name = product.name;
+          existing.category = product.category;
+          if (thumb) existing.image = thumb;
+        } else {
+          quoteCart.push({
+            id,
+            name: product.name,
+            category: product.category,
+            image: thumb,
+            qty: 1
+          });
+        }
+        addedCount += 1;
+      });
+      if (!addedCount) return;
+      saveQuoteCart();
+      syncCartBadgeAndButtons();
+      if ($('quoteCartModal').classList.contains('open')) renderQuoteCartModal();
+      showToast(`${addedCount.toLocaleString('fa-IR')} مدل به سبد استعلام واتساپ اضافه شد.`);
     }
 
     function normalizeAiRecommendations(data) {
@@ -4519,14 +4901,15 @@
       msgWrap.appendChild(createElement(
         'div',
         'ai-bubble',
-        'سلام! متراژ اتاق، سبک مورد نظر یا نیاز کاربری خود را بنویسید تا مناسب‌ترین میز و صندلی را از کلکسیون زنده پیشنهاد دهم.'
+        'سلام، به مشاور تخصصی شوروم آرام صبا خوش آمدید.\nکاربری فضا، متراژ اتاق یا ترکیب رنگ مدنظرتان را بنویسید تا مدل‌های واقعی کاتالوگ را همراه با امکان سفارشی‌سازی ابعاد و متریال پیشنهاد دهم.'
       ));
 
       const starters = createElement('div', 'ai-followups');
       [
-        'ست کامل برای اتاق مدیریت ۲۰ متری',
-        'صندلی ارگونومیک برای کار طولانی',
-        'میز مناسب اتاق کنفرانس مدرن'
+        'میز مدیریت لوکس',
+        'میز کنفرانس ۱۲ نفره',
+        'ست کامل اتاق مدیرعامل',
+        'امکان تغییر ابعاد و رنگ'
       ].forEach(promptText => {
         const btn = createElement('button', 'ai-followup-btn');
         btn.type = 'button';
@@ -4588,6 +4971,16 @@
 
       const actions = createElement('div', 'ai-msg-actions');
       if (recommendations.length) {
+        const cartBtn = createElement('button', 'ai-cart-action-btn');
+        cartBtn.type = 'button';
+        cartBtn.append(createSvgIcon('clipboard-list', 'icon-xs'), document.createTextNode('افزودن به سبد استعلام'));
+        cartBtn.addEventListener('click', () => {
+          addRecommendedToQuoteCart(recommendations);
+          cartBtn.classList.add('added');
+          cartBtn.replaceChildren(createSvgIcon('check', 'icon-xs'), document.createTextNode('به سبد اضافه شد'));
+        });
+        actions.appendChild(cartBtn);
+
         const filterBtn = createElement('button', 'small-pill-btn');
         filterBtn.type = 'button';
         filterBtn.append(createSvgIcon('layers', 'icon-xs'), document.createTextNode('نمایش در کاتالوگ'));
@@ -4714,7 +5107,7 @@
           id: String(p.id ?? ''),
           name: p.name,
           category: p.category,
-          info: String(p.info || '').slice(0, 260)
+          info: String(p.info || '').slice(0, 420)
         }));
 
         const data = await requestAiChat(aiChatHistory, compactCatalog, controller.signal);
@@ -4940,6 +5333,7 @@
 
       // 2-Photo Upload & Preview
       $('uploadImageButton').addEventListener('click', () => $('prodImageFile').click());
+      $('replacePhoto1Btn').addEventListener('click', () => $('prodImageFile').click());
       $('prodImageFile').addEventListener('change', event => {
         const file = event.target.files?.[0];
         if (file) handleDirectImageUpload(1, file);
@@ -4948,6 +5342,7 @@
       $('clearPhoto1Btn').addEventListener('click', () => clearPhotoSlot(1));
 
       $('uploadImage2Button').addEventListener('click', () => $('prodImage2File').click());
+      $('replacePhoto2Btn').addEventListener('click', () => $('prodImage2File').click());
       $('prodImage2File').addEventListener('change', event => {
         const file = event.target.files?.[0];
         if (file) handleDirectImageUpload(2, file);
