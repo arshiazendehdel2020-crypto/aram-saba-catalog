@@ -133,6 +133,7 @@
       --grid-line: rgba(122, 92, 54, 0.11);
       --grain-opacity: 0.045;
       --watermark-color: rgba(154, 116, 66, 0.065);
+      --title-accent-gradient: linear-gradient(135deg, #8A6128 0%, #B88B4A 52%, #7A5320 100%);
       --shadow-card: 0 2px 6px rgba(24, 22, 20, 0.05), 0 10px 26px rgba(24, 22, 20, 0.08);
       --shadow-hover: 0 6px 14px rgba(24, 22, 20, 0.07), 0 18px 36px rgba(154, 116, 66, 0.16);
       --shadow-modal: 0 24px 60px rgba(24, 22, 20, 0.24);
@@ -180,6 +181,7 @@
       --grid-line: rgba(216, 179, 106, 0.065);
       --grain-opacity: 0.03;
       --watermark-color: rgba(216, 179, 106, 0.036);
+      --title-accent-gradient: linear-gradient(135deg, #F2D89B 0%, #D6AA5B 52%, #B8883B 100%);
       --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.26), 0 14px 30px rgba(0, 0, 0, 0.34);
       --shadow-hover: 0 8px 18px rgba(0, 0, 0, 0.36), 0 18px 36px rgba(216, 179, 106, 0.14);
       --shadow-modal: 0 28px 64px rgba(0, 0, 0, 0.72);
@@ -225,6 +227,7 @@
       --grid-line: rgba(201, 151, 104, 0.065);
       --grain-opacity: 0.03;
       --watermark-color: rgba(201, 151, 104, 0.038);
+      --title-accent-gradient: linear-gradient(135deg, #ECC498 0%, #C9925E 52%, #A87140 100%);
       --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.38);
       --shadow-hover: 0 8px 18px rgba(0, 0, 0, 0.38), 0 18px 36px rgba(201, 151, 104, 0.14);
       --shadow-modal: 0 28px 64px rgba(0, 0, 0, 0.75);
@@ -635,6 +638,36 @@
       color: var(--text);
     }
     @media (min-width: 640px) { .hero-title { font-size: 1.85rem; } }
+    .hero-title-accent {
+      color: var(--accent);
+      background-image: var(--title-accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    @keyframes showroomEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-top {
+      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 0ms both;
+    }
+    .craft-strip,
+    .search-bar {
+      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 80ms both;
+    }
+    #categoryTabs,
+    .catalog-main {
+      animation: showroomEnter .42s cubic-bezier(.22, 1, .36, 1) 150ms both;
+    }
 
     .craft-strip {
       display: flex;
@@ -1667,6 +1700,15 @@
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
       }
+      .hero-top,
+      .craft-strip,
+      .search-bar,
+      #categoryTabs,
+      .catalog-main {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -1720,7 +1762,7 @@
     <div class="hero-inner">
       <div class="hero-top">
         <span class="hero-eyebrow">Bespoke Office Architecture</span>
-        <h1 class="hero-title">مبلمان اداری مدیریتی آرام صبا</h1>
+        <h1 class="hero-title">مبلمان اداری مدیریتی <span class="hero-title-accent">آرام صبا</span></h1>
       </div>
 
       <p class="craft-strip" aria-label="استانداردهای ساخت">
