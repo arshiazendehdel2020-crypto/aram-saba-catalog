@@ -3,3 +3,6 @@
 .env*
 node_modules/
 captures/
+tools/
+STATUS.md
+
