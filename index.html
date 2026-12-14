@@ -905,7 +905,7 @@
 
     .product-media {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       width: 100%;
       overflow: hidden;
       background: #E6E1D8;
@@ -923,10 +923,11 @@
       height: 100%;
       display: block;
       object-fit: contain;
-      padding: 10px;
+      padding: 0;
+      transform: scale(1.12);
       transition: transform .35s ease;
     }
-    .product-card:hover .product-image { transform: scale(1.03); }
+    .product-card:hover .product-image { transform: scale(1.15); }
 
     .photo-count-pill {
       position: absolute;
@@ -1259,7 +1260,8 @@
     }
     .detail-stage {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
+      max-height: 420px;
       width: 100%;
       border-radius: 18px;
       border: 1px solid var(--border);
@@ -1271,6 +1273,7 @@
       .detail-stage {
         flex: 1;
         aspect-ratio: auto;
+        max-height: none;
         min-height: 300px;
       }
     }
@@ -1296,9 +1299,12 @@
       height: 100%;
       display: block;
       object-fit: contain;
-      padding: 14px;
+      padding: 0;
       cursor: zoom-in;
       transition: transform .25s ease, padding .2s ease;
+    }
+    @media (min-width: 900px) {
+      .detail-img { padding: 4px; }
     }
     .detail-img.zoomed {
       object-fit: contain;
